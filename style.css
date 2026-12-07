@@ -1,0 +1,484 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  background-color: #2B2B2B;
+  color: #FFFFFF;
+  line-height: 1.7;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* الشريط العلوي */
+.navbar {
+  background-color: #222222;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 14px 0;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-ar {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.brand-en {
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  color: #CCCCCC;
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+}
+
+.nav-links a {
+  color: #E0E0E0;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: #B8924A;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  padding: 6px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-gold {
+  background-color: #B8924A;
+  color: #2B2B2B;
+}
+
+.btn-gold:hover {
+  background-color: #a17d3b;
+  color: #FFFFFF;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+
+.btn-outline:hover {
+  border-color: #B8924A;
+  color: #B8924A;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+  font-size: 1.3rem;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+/* القسم الرئيسي */
+.hero {
+  background-color: #2B2B2B;
+  padding: 65px 0 50px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.location-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #B8924A;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.gold-square {
+  width: 8px;
+  height: 8px;
+  background-color: #B8924A;
+  display: inline-block;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  color: #FFFFFF;
+}
+
+.hero-tagline {
+  color: #B8924A;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero-desc {
+  color: #D0D0D0;
+  font-size: 1.02rem;
+  margin-bottom: 28px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-visual {
+  position: relative;
+  padding: 16px;
+}
+
+.hero-image-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(135deg, #3a3a3a, #1f1f1f);
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.corner-accent {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background-color: #B8924A;
+  z-index: 2;
+}
+
+.corner-accent.top-left { top: 0; left: 0; }
+.corner-accent.bottom-right { bottom: 0; right: 0; }
+
+.vision-badge {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background-color: #E8E2D6;
+  color: #2B2B2B;
+  font-weight: 800;
+  font-size: 1.3rem;
+  padding: 6px 18px;
+  z-index: 3;
+}
+
+/* شريط الإحصائيات */
+.stats-bar {
+  margin-top: 50px;
+  background-color: #222222;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 24px 16px;
+  text-align: center;
+  gap: 12px;
+}
+
+.stat-num {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #B8924A;
+}
+
+.stat-label {
+  font-size: 0.88rem;
+  color: #CCCCCC;
+}
+
+/* الأقسام */
+.section { padding: 75px 0; }
+.light-bg { background-color: #F9F8F6; color: #2B2B2B; }
+.beige-bg { background-color: #E8E2D6; color: #2B2B2B; }
+.dark-bg { background-color: #2B2B2B; color: #FFFFFF; }
+
+.section-header { margin-bottom: 40px; }
+.section-num {
+  display: inline-block;
+  color: #B8924A;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.section-header h2 { font-size: 2.1rem; font-weight: 800; }
+
+/* من نحن */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 26px;
+  margin-bottom: 35px;
+}
+
+.ceo-card {
+  background-color: #FFFFFF;
+  padding: 32px;
+  border-right: 4px solid #B8924A;
+}
+
+.quote-icon { font-size: 2.8rem; color: #B8924A; line-height: 1; }
+.ceo-card blockquote { font-size: 1.25rem; font-weight: 800; margin-bottom: 12px; color: #2B2B2B; }
+.ceo-card p { color: #555555; margin-bottom: 18px; }
+.ceo-sign strong { display: block; color: #2B2B2B; }
+.ceo-sign span { color: #B8924A; font-weight: 700; font-size: 0.9rem; }
+
+.vision-mission-box { display: flex; flex-direction: column; gap: 18px; }
+.vm-card { padding: 26px; }
+.vm-card.dark { background-color: #2B2B2B; color: #FFFFFF; }
+.vm-card.beige { background-color: #E8E2D6; color: #2B2B2B; }
+.vm-card h3 { color: #B8924A; margin-bottom: 8px; }
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.value-item {
+  background-color: #FFFFFF;
+  padding: 22px;
+  border-top: 3px solid #B8924A;
+}
+
+.val-num { color: #B8924A; font-weight: 800; }
+.value-item h4 { margin: 6px 0; }
+.value-item p { font-size: 0.9rem; color: #555555; }
+
+/* الخدمات */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background-color: #222222;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 28px;
+}
+
+.srv-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.srv-badge {
+  background-color: #B8924A;
+  color: #2B2B2B;
+  font-weight: 800;
+  padding: 4px 10px;
+}
+
+.srv-desc { color: #CCCCCC; font-size: 0.92rem; margin-bottom: 16px; }
+.srv-list { list-style: none; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; }
+.srv-list li { margin-bottom: 8px; font-size: 0.9rem; color: #E0E0E0; }
+
+/* القطاعات */
+.sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.sector-card {
+  background-color: #FFFFFF;
+  padding: 22px;
+  border-bottom: 3px solid #2B2B2B;
+}
+
+.sector-card h4 { margin-bottom: 8px; }
+.sector-card p { font-size: 0.88rem; color: #555555; }
+
+/* المشاريع */
+.filter-tabs { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 8px 18px;
+  border: 1px solid #2B2B2B;
+  background: transparent;
+  color: #2B2B2B;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.filter-btn.active { background-color: #2B2B2B; color: #FFFFFF; }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 40px;
+}
+
+.project-card {
+  background-color: #FFFFFF;
+  padding: 26px;
+  border-top: 4px solid #B8924A;
+}
+
+.proj-tag {
+  display: inline-block;
+  background-color: #E8E2D6;
+  color: #2B2B2B;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+
+.proj-client { color: #B8924A; font-weight: 700; font-size: 0.9rem; margin: 6px 0 10px; }
+
+.table-wrapper { background-color: #FFFFFF; padding: 24px; overflow-x: auto; }
+.records-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.9rem; }
+[dir="ltr"] .records-table { text-align: left; }
+.records-table th { background-color: #2B2B2B; color: #FFFFFF; padding: 12px; }
+.records-table td { padding: 10px 12px; border-bottom: 1px solid #E5E5E5; }
+.records-table tfoot td { background-color: #E8E2D6; font-weight: 800; }
+
+/* الجودة والعملاء */
+.quality-grid, .partners-grid, .certs-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.q-card { background-color: #FFFFFF; padding: 26px; border-top: 3px solid #B8924A; }
+.partner-box {
+  background-color: #FFFFFF;
+  color: #2B2B2B;
+  font-weight: 800;
+  padding: 26px;
+  text-align: center;
+  border-bottom: 4px solid #B8924A;
+}
+.cert-badge {
+  background-color: #222222;
+  border: 1px solid #B8924A;
+  padding: 16px;
+  text-align: center;
+  font-weight: 700;
+  color: #E8E2D6;
+}
+
+/* تواصل معنا */
+.contact-section { background-color: #222222; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.contact-details { list-style: none; margin-top: 20px; }
+.contact-details li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.contact-details strong { color: #B8924A; display: block; }
+.contact-details a { color: #FFFFFF; text-decoration: none; }
+
+.contact-form {
+  background-color: #2B2B2B;
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.contact-form h3 { color: #B8924A; margin-bottom: 16px; }
+.form-group, .form-row { margin-bottom: 12px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  background-color: #222222;
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #FFFFFF;
+  font-family: inherit;
+}
+
+.full-width { width: 100%; }
+.form-feedback { margin-top: 12px; color: #B8924A; font-weight: 700; }
+
+.footer {
+  background-color: #1A1A1A;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: #AAAAAA;
+  font-size: 0.9rem;
+}
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .hero-grid, .about-grid, .contact-grid, .services-grid, .projects-grid, .quality-grid, .partners-grid, .certs-bar {
+    grid-template-columns: 1fr;
+  }
+  .values-grid, .sectors-grid, .stats-bar { grid-template-columns: repeat(2, 1fr); }
