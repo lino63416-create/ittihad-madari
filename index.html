@@ -1,139 +1,304 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اتحاد مدارك للمقاولات | ITTIHAD MADARIK CONTRACTING</title>
-  <link href="https://googleapis.com" rel="stylesheet" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Cairo', Tahoma, Arial, sans-serif; background: #2B2B2B; color: #FFF; line-height: 1.7; }
-    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
-    .navbar { background: #222; border-bottom: 1px solid rgba(255,255,255,0.12); position: sticky; top: 0; z-index: 1000; padding: 14px 0; }
-    .nav-container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFF; }
-    .brand-logo { width: 40px; height: 40px; }
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-ar { font-weight: 800; font-size: 1.05rem; }
-    .brand-en { font-size: 0.65rem; letter-spacing: 1px; color: #CCC; }
-    .nav-links { display: flex; gap: 22px; }
-    .nav-links a { color: #E0E0E0; text-decoration: none; font-size: 0.95rem; font-weight: 600; }
-    .nav-links a:hover { color: #B8924A; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .lang-btn { background: transparent; border: 1px solid rgba(255,255,255,0.25); color: #FFF; padding: 6px 12px; font-weight: 700; cursor: pointer; }
-    .lang-btn:hover { border-color: #B8924A; color: #B8924A; }
-    .btn { display: inline-block; padding: 10px 22px; font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer; border: none; }
-    .btn-gold { background: #B8924A; color: #2B2B2B; }
-    .btn-gold:hover { background: #a17d3b; color: #FFF; }
-    .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #FFF; }
-    .btn-outline:hover { border-color: #B8924A; color: #B8924A; }
-    .hero { background: #2B2B2B; padding: 65px 0 50px; }
-    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 45px; }
-    .location-tag { display: inline-flex; align-items: center; gap: 8px; color: #B8924A; font-weight: 700; margin-bottom: 12px; }
-    .gold-square { width: 8px; height: 8px; background: #B8924A; display: inline-block; }
-    .hero-content h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 14px; }
-    .hero-tagline { color: #B8924A; font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; }
-    .hero-desc { color: #D0D0D0; font-size: 1.02rem; margin-bottom: 28px; }
-    .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
-    .hero-visual { position: relative; padding: 16px; }
-    .hero-image-card { position: relative; border: 1px solid rgba(255,255,255,0.15); height: 350px; overflow: hidden; }
-    .corner-accent { position: absolute; width: 60px; height: 60px; background: #B8924A; z-index: 2; }
-    .corner-accent.top-left { top: 0; left: 0; }
-    .corner-accent.bottom-right { bottom: 0; right: 0; }
-    .vision-badge { position: absolute; bottom: 16px; right: 16px; background: #E8E2D6; color: #2B2B2B; font-weight: 800; font-size: 1.3rem; padding: 6px 18px; z-index: 3; }
-    .stats-bar { margin-top: 50px; background: #222; border: 1px solid rgba(255,255,255,0.12); display: grid; grid-template-columns: repeat(5, 1fr); padding: 24px 16px; text-align: center; gap: 12px; }
-    .stat-num { display: block; font-size: 1.9rem; font-weight: 800; color: #B8924A; }
-    .stat-label { font-size: 0.88rem; color: #CCC; }
-    .section { padding: 75px 0; }
-    .light-bg { background: #F9F8F6; color: #2B2B2B; }
-    .beige-bg { background: #E8E2D6; color: #2B2B2B; }
-    .dark-bg { background: #2B2B2B; color: #FFF; }
-    .section-header { margin-bottom: 40px; }
-    .section-num { display: inline-block; color: #B8924A; font-weight: 700; margin-bottom: 6px; }
-    .section-header h2 { font-size: 2.1rem; font-weight: 800; }
-    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 26px; margin-bottom: 35px; }
-    .ceo-card { background: #FFF; padding: 32px; border-right: 4px solid #B8924A; }
-    [dir="ltr"] .ceo-card { border-right: none; border-left: 4px solid #B8924A; }
-    .quote-icon { font-size: 2.8rem; color: #B8924A; line-height: 1; }
-    .ceo-card blockquote { font-size: 1.25rem; font-weight: 800; margin-bottom: 12px; }
-    .ceo-card p { color: #555; margin-bottom: 18px; }
-    .ceo-sign strong { display: block; }
-    .ceo-sign span { color: #B8924A; font-weight: 700; font-size: 0.9rem; }
-    .vision-mission-box { display: flex; flex-direction: column; gap: 18px; }
-    .vm-card { padding: 26px; }
-    .vm-card.dark { background: #2B2B2B; color: #FFF; }
-    .vm-card.beige { background: #E8E2D6; color: #2B2B2B; }
-    .vm-card h3 { color: #B8924A; margin-bottom: 8px; }
-    .values-grid, .sectors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .value-item { background: #FFF; padding: 22px; border-top: 3px solid #B8924A; }
-    .val-num { color: #B8924A; font-weight: 800; }
-    .services-grid, .projects-grid, .partners-grid, .certs-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 30px; }
-    .service-card { background: #222; border: 1px solid rgba(255,255,255,0.12); padding: 28px; }
-    .srv-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .srv-badge { background: #B8924A; color: #2B2B2B; font-weight: 800; padding: 4px 10px; }
-    .srv-desc { color: #CCC; font-size: 0.92rem; margin-bottom: 16px; }
-    .srv-list { list-style: none; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; }
-    .srv-list li { margin-bottom: 8px; font-size: 0.9rem; color: #E0E0E0; }
-    .sector-card { background: #FFF; padding: 22px; border-bottom: 3px solid #2B2B2B; }
-    .filter-tabs { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
-    .filter-btn { padding: 8px 18px; border: 1px solid #2B2B2B; background: transparent; font-weight: 700; cursor: pointer; font-family: inherit; }
-    .filter-btn.active { background: #2B2B2B; color: #FFF; }
-    .project-card { background: #FFF; padding: 26px; border-top: 4px solid #B8924A; }
-    .proj-tag { display: inline-block; background: #E8E2D6; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; margin-bottom: 10px; }
-    .proj-client { color: #B8924A; font-weight: 700; font-size: 0.9rem; margin: 6px 0 10px; }
-    .table-wrapper { background: #FFF; padding: 24px; overflow-x: auto; }
-    .records-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.9rem; }
-    [dir="ltr"] .records-table { text-align: left; }
-    .records-table th { background: #2B2B2B; color: #FFF; padding: 12px; }
-    .records-table td { padding: 10px 12px; border-bottom: 1px solid #E5E5E5; }
-    .records-table tfoot td { background: #E8E2D6; font-weight: 800; }
-    .partner-box { background: #FFF; color: #2B2B2B; font-weight: 800; padding: 26px; text-align: center; border-bottom: 4px solid #B8924A; }
-    .cert-badge { background: #222; border: 1px solid #B8924A; padding: 16px; text-align: center; font-weight: 700; color: #E8E2D6; }
-    .contact-section { background: #222; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-    .contact-details { list-style: none; margin-top: 20px; }
-    .contact-details li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .contact-details strong { color: #B8924A; display: block; }
-    .contact-details a { color: #FFF; text-decoration: none; }
-    .contact-form { background: #2B2B2B; padding: 28px; border: 1px solid rgba(255,255,255,0.12); }
-    .contact-form h3 { color: #B8924A; margin-bottom: 16px; }
-    .form-group, .form-row { margin-bottom: 12px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    input, select, textarea { width: 100%; padding: 11px; background: #222; border: 1px solid rgba(255,255,255,0.18); color: #FFF; font-family: inherit; }
-    .full-width { width: 100%; }
-    .form-feedback { margin-top: 12px; color: #B8924A; font-weight: 700; }
-    .footer { background: #1A1A1A; padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.1); color: #AAA; font-size: 0.9rem; }
-    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; }
-    @media (max-width: 900px) {
-      .hero-grid, .about-grid, .contact-grid, .services-grid, .projects-grid, .partners-grid, .certs-bar { grid-template-columns: 1fr; }
-      .values-grid, .sectors-grid, .stats-bar { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتحاد مدارك للمقاولات | مقاولات · صيانة · تشغيل</title>
+<meta name="description" content="شركة سعودية مقرها جدة، متخصصة في المقاولات العامة والصيانة والتشغيل وإدارة المرافق، وتخدم جميع مناطق المملكة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#262626;--ink2:#333;--gold:#bf9150;--gold-d:#8f6a2e;--sand:#f0e6d8;--paper:#fff;--mute:#6b6b6b;--line:#d9d2c5}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.9;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.brand svg{width:30px;height:30px}
+nav{display:flex;gap:22px;font-size:15px;overflow-x:auto}
+nav a{text-decoration:none;color:#ddd;white-space:nowrap}
+nav a:hover{color:var(--gold)}
+.hero{background:var(--ink);color:#fff;padding:88px 0 72px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.25;font-weight:700}
+.hero p{margin:22px 0 32px;color:#cfcfcf;max-width:34em}
+.hero .photo{width:100%;height:440px;object-fit:cover;display:block}
+.btn{display:inline-block;padding:12px 28px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;border-radius:2px}
+.btn:hover{background:#d3a966}
+.btn.ghost{background:none;color:#fff;border:1px solid #777;margin-inline-start:12px}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.stats{background:var(--sand)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stats div{padding:26px 8px}
+.stats b{display:block;font-size:40px;line-height:1.2;color:var(--gold-d)}
+.stats span{color:var(--mute);font-size:15px}
+section{padding:80px 0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.4;margin-bottom:14px}
+.lead{color:var(--mute);max-width:42em;margin-bottom:40px}
+.alt{background:var(--sand)}
+.dark{background:var(--ink);color:#fff}.dark .lead{color:#bbb}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.three>div{border-top:3px solid var(--gold);padding-top:16px}
+h3{font-size:21px;margin-bottom:6px}
+.three p,.two p,.stack p{color:var(--mute);font-size:15.5px}
+.dark .three p,.dark .two p{color:#bbb}
+.svc{background:#fff;padding:26px;border-top:3px solid var(--gold)}
+.svc ul{list-style:none;padding:0;margin-top:14px;font-size:15.5px}
+.svc li{padding:5px 0;border-bottom:1px solid #eee}
+.svc li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--gold);margin-inline-end:10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px}
+.steps div{border-top:1px solid #666;padding-top:14px}
+.steps b{color:var(--gold);font-size:22px}
+.steps h3{font-size:18px}
+.steps p{font-size:14.5px;color:#bbb}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.chips div{border:1px solid var(--line);padding:18px;background:#fff}
+.chips h3{font-size:17px}.chips p{font-size:14.5px;color:var(--mute);line-height:1.7}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:40px}
+.proj article{background:var(--ink);color:#fff;padding:28px}
+.proj dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:16px;font-size:15px}
+.proj dt{color:#a8a8a8}.proj dd{margin:0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:560px}
+th{background:var(--ink);color:#fff;text-align:start;padding:12px 14px}
+td{padding:11px 14px;border-bottom:1px solid var(--line)}
+tr:nth-child(even) td{background:#faf6f0}
+tfoot td{font-weight:700;background:var(--sand)!important;border-bottom:2px solid var(--gold)}
+.clients{display:flex;flex-wrap:wrap;gap:16px}
+.clients span{border:1px solid var(--line);padding:16px 30px;background:#fff;font-weight:700;font-size:19px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:14px 24px}
+.contact dt{color:var(--gold)}
+.contact dd{margin:0}
+.contact a{text-decoration:none;border-bottom:1px solid #666}
+.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+footer{background:#1b1b1b;color:#999;text-align:center;padding:22px;font-size:14px}
+.split{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:start}
+.split>img{width:100%;height:100%;min-height:380px;max-height:560px;object-fit:cover;display:block}
+.stack{display:grid;gap:22px}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.two>div,.stack>div{border-top:3px solid var(--gold);padding-top:16px}
+.chips.c2{grid-template-columns:repeat(2,1fr)}
+.svc img{display:block;width:calc(100% + 52px);height:190px;object-fit:cover;margin:-26px -26px 18px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:44px}
+.shots figure{background:#fff;border:1px solid var(--line)}
+.shots img{display:block;width:100%;height:190px;object-fit:cover}
+.shots figcaption{padding:10px 14px;font-size:14.5px;color:var(--mute);line-height:1.7}
+.shots figcaption b{display:block;color:var(--ink);font-size:16px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.plogo{height:60px;width:60px;background:#fff;padding:5px;object-fit:contain;flex:none}
+.pimg{display:block;width:100%;height:240px;object-fit:cover;margin:18px 0 8px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini img{width:100%;height:110px;object-fit:cover;display:block}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.grid4 img{width:100%;height:150px;object-fit:cover;display:block}
+.clients img{height:88px;width:auto;max-width:220px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:14px 22px}
+@media(max-width:860px){
+ .hero .wrap,.proj,.contact{grid-template-columns:1fr}
+ .hero .photo{height:220px;order:-1}
+ .split{grid-template-columns:1fr}
+ .split>img{min-height:0;height:260px}
+ .shots{grid-template-columns:1fr 1fr}
+ .grid4{grid-template-columns:1fr 1fr}
+ .two{grid-template-columns:1fr}
+ .three,.chips{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .stats .wrap{grid-template-columns:1fr 1fr}
+ section{padding:56px 0}
+}
+@media(max-width:520px){.three,.chips,.chips.c2,.steps,.shots{grid-template-columns:1fr}nav{gap:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="اتحاد مدارك للمقاولات">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M4 36 62 6v54H46V28L22 40v44H4z"/><path fill="#bf9150" d="M96 26v68H20l22-14h34V38z"/></svg>
+   اتحاد مدارك للمقاولات
+  </a>
+  <nav aria-label="التنقل">
+   <a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#projects">مشاريعنا</a><a href="#hse">الجودة</a><a href="#contact">تواصل معنا</a>
+  </nav>
+ </div>
+</header>
 
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="#home" class="brand">
-        <svg class="brand-logo" viewBox="0 0 64 64" fill="none">
-          <path d="M14 14H46V26H34V22H22V42H34V38H46V50H14V14Z" fill="#FFF"/>
-          <path d="M34 22H50V50H18V42H42V22H34Z" fill="#B8924A"/>
-        </svg>
-        <div class="brand-text">
-          <span class="brand-ar">اتحاد مدارك للمقاولات</span>
-          <span class="brand-en">ITTIHAD MADARIK CONTRACTING</span>
-        </div>
-      </a>
-      <nav class="nav-links">
-        <a href="#about" data-ar="من نحن" data-en="About">من نحن</a>
-        <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
-        <a href="#sectors" data-ar="قطاعاتنا" data-en="Sectors">قطاعاتنا</a>
-        <a href="#projects" data-ar="مشاريعنا" data-en="Projects">مشاريعنا</a>
-        <a href="#clients" data-ar="عملاؤنا" data-en="Clients">عملاؤنا</a>
-      </nav>
-      <div class="nav-actions">
-        <button id="langToggle" class="lang-btn">EN</button>
-        <a href="#contact" class="btn btn-gold" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
-      </div>
+<main id="top">
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <h1>نبني ونشغّل</h1>
+   <p>شركة سعودية مقرها جدة، تخدم جميع مناطق المملكة في المقاولات العامة والصيانة والتشغيل وإدارة المرافق. نعمل مع الجهات الحكومية والقطاع الخاص بتخطيط دقيق وتنفيذ منضبط ومتابعة مستمرة.</p>
+   <a class="btn" href="#contact">ناقشنا في مشروعك</a><a class="btn ghost" href="#projects">شاهد مشاريعنا</a>
+  </div>
+  <img class="photo" src="images/hero.jpg" alt="أفق مدينة بأبراجها عند الغروب" fetchpriority="high">
+ </div>
+</div>
+
+<div class="stats"><div class="wrap">
+ <div><b>3</b><span>مجالات عمل</span></div>
+ <div><b>6</b><span>خدمات متخصصة</span></div>
+ <div><b>8</b><span>قطاعات مستهدفة</span></div>
+ <div><b>8</b><span>مشاريع منجزة</span></div>
+</div></div>
+
+<section id="about"><div class="wrap split"><div>
+ <h2>من نحن</h2>
+ <p class="lead">اتحاد مدارك للمقاولات (مدارك الرؤية سابقاً) شركة سعودية متخصصة في المقاولات العامة والصيانة والتشغيل وإدارة المرافق. نقدّم حلولاً متكاملة تقوم على الوضوح والمسؤولية وجودة التنفيذ.</p>
+ <div class="stack">
+  <div><h3>المقاولات العامة</h3><p>تنفيذ المباني والأعمال الإنشائية من الأساسات حتى التسليم.</p></div>
+  <div><h3>الصيانة</h3><p>صيانة وقائية وتصحيحية تحافظ على كفاءة المنشآت وعمرها التشغيلي.</p></div>
+  <div><h3>التشغيل</h3><p>تشغيل وإدارة المرافق والنظافة والزراعة ومكافحة الحشرات.</p></div>
+ </div></div>
+ <img src="images/about.jpg" alt="أعمال الأساسات والتسليح في أحد مواقعنا" loading="lazy">
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <h2>رؤيتنا ورسالتنا</h2>
+ <div class="proj" style="margin:28px 0 0">
+  <article><h3 style="color:var(--gold)">رؤيتنا</h3><p style="margin-top:8px">أن نكون جهة رائدة ومحل ثقة محلياً وإقليمياً في المقاولات والصيانة والتشغيل وإدارة المرافق، بحلول ترتكز على الجودة والاستدامة.</p></article>
+  <article style="background:#fff;color:var(--ink)"><h3 style="color:var(--gold-d)">رسالتنا</h3><p style="margin-top:8px">تقديم خدمات متكاملة تقوم على الوضوح والمسؤولية وجودة التنفيذ، مع التزام دائم بالتطوير، وممارسات عمل منضبطة تعزز الثقة وترفع كفاءة المنشآت.</p></article>
+ </div>
+ <div class="three" style="grid-template-columns:repeat(4,1fr);margin-top:36px">
+  <div><h3>جودة التنفيذ</h3><p>دقة واحترافية تعكس أفضل الممارسات المهنية.</p></div>
+  <div><h3>المسؤولية</h3><p>نؤدي أعمالنا بانضباط وندرك أثر قراراتنا.</p></div>
+  <div><h3>النزاهة</h3><p>الصدق والعدل أساس علاقاتنا وقراراتنا.</p></div>
+  <div><h3>التطوير المستمر</h3><p>نطوّر أداءنا وإجراءاتنا لنواكب النمو والتغيير.</p></div>
+ </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <h2>خدماتنا</h2>
+ <p class="lead">ست خدمات متخصصة في ثلاثة مجالات، تغطي دورة حياة المنشأة من التنفيذ إلى التشغيل.</p>
+ <div class="three" style="gap:24px">
+  <div class="svc" style="border-top:3px solid var(--gold)"><img src="images/svc-construction.jpg" alt="أعمال إنشائية بالسقالات" loading="lazy"><h3>المقاولات والإنشاءات</h3><p>من الهيكل الإنشائي حتى التشطيب والتسليم، بإدارة هندسية متكاملة.</p>
+   <ul><li>الأعمال الإنشائية والهيكلية</li><li>الترميم وإعادة التأهيل</li><li>التشطيبات والعزل</li><li>الفلل والعمائر والمجمعات السكنية</li></ul></div>
+  <div class="svc"><img src="images/svc-maintenance.jpg" alt="فني يصلح وحدة تكييف" loading="lazy"><h3>الصيانة</h3><p>برامج وقائية وتصحيحية للمباني والمرافق.</p>
+   <ul><li>الصيانة المدنية العامة</li><li>الأعمال الكهربائية والميكانيكية</li><li>التكييف والتبريد والتهوية</li><li>الأعمال الصحية وشبكات المياه</li></ul></div>
+  <div class="svc"><img src="images/svc-operations.jpg" alt="فريق نظافة داخل مرفق" loading="lazy"><h3>التشغيل وإدارة المرافق</h3><p>جهة واحدة مسؤولة عن التشغيل والصيانة والنظافة.</p>
+   <ul><li>التشغيل والصيانة</li><li>إدارة المرافق المتكاملة</li><li>النظافة والزراعة</li><li>مكافحة الحشرات</li></ul></div>
+ </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+ <div class="split"><div><h2>لماذا اتحاد مدارك؟</h2>
+ <div class="two" style="margin-top:28px">
+  <div><h3>نهج تشغيلي منظم</h3><p>إجراءات واضحة للتخطيط والتنفيذ والمتابعة تضمن جودة الأداء.</p></div>
+  <div><h3>مرونة في التنفيذ</h3><p>قدرة على التكيّف مع متطلبات المشاريع وأحجامها المختلفة.</p></div>
+  <div><h3>كوادر مؤهلة</h3><p>فرق عمل ذات خبرة عملية تنفّذ المهام بدقة واحترافية.</p></div>
+  <div><h3>خدمات متكاملة</h3><p>من التنفيذ إلى الصيانة والتشغيل: شريك واحد بدل موردين متعددين.</p></div>
+ </div></div>
+ <img src="images/why.jpg" alt="مهندسان في موقع عمل مرتفع" loading="lazy"></div>
+ <h3 style="margin-top:56px;color:var(--gold)">منهجيتنا</h3>
+ <div class="steps">
+  <div><b>1</b><h3>الدراسة والتخطيط</h3><p>تحليل احتياجات المشروع ووضع خطة عمل واضحة للنطاق والموارد والجداول الزمنية.</p></div>
+  <div><b>2</b><h3>التنفيذ وفق المعايير</h3><p>تنفيذ الأعمال وفق الإجراءات الفنية المعتمدة بإشراف مباشر والتزام بالجودة والسلامة.</p></div>
+  <div><b>3</b><h3>المتابعة والتقييم</h3><p>متابعة الأعمال باستمرار وتقييم الأداء ومعالجة أي ملاحظات فوراً.</p></div>
+  <div><b>4</b><h3>التحسين المستمر</h3><p>مراجعة الأداء وتطوير الإجراءات ورفع كفاءة فرق العمل.</p></div>
+ </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <h2>قطاعاتنا</h2>
+ <p class="lead">نخدم قطاعات حيوية متنوعة في جميع مناطق المملكة، ونصمم حلولنا وفق طبيعة كل قطاع.</p>
+ <div class="split"><div class="chips c2">
+  <div><h3>الجهات الحكومية</h3><p>تنفيذ وصيانة وتشغيل المباني الحكومية وفق الأنظمة المعتمدة.</p></div>
+  <div><h3>البلديات والمرافق العامة</h3><p>صيانة المرافق العامة والساحات الخارجية والمسطحات الخضراء.</p></div>
+  <div><h3>المستشفيات والمرافق الصحية</h3><p>صيانة دقيقة للأنظمة الحيوية ونظافة بمعايير صحية.</p></div>
+  <div><h3>الجامعات والمؤسسات التعليمية</h3><p>بيئة تعليمية جاهزة وآمنة طوال العام الدراسي.</p></div>
+  <div><h3>مراكز المعارض والمؤتمرات</h3><p>جاهزية تشغيلية كاملة قبل الفعاليات وأثناءها.</p></div>
+  <div><h3>المجمعات التجارية</h3><p>تشغيل مستمر دون انقطاع وراحة للزوار والمستأجرين.</p></div>
+  <div><h3>المباني الإدارية والمنشآت الخاصة</h3><p>إدارة مرافق متكاملة تخفف الأعباء عن المالك.</p></div>
+  <div><h3>المشاريع السكنية والتطوير العقاري</h3><p>تنفيذ الفلل والمجمعات السكنية من الهيكل حتى التسليم.</p></div>
+ </div>
+ <img src="images/sectors.jpg" alt="مبانٍ ومرافق في أحد القطاعات التي نخدمها" loading="lazy"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+ <h2>مشاريعنا</h2>
+ <p class="lead">مختارات من المشاريع التي نفذناها بجودة والتزام، لعملاء من القطاعين الحكومي والخاص.</p>
+ <div class="proj">
+  <article><div class="phead"><h3>مشروع مجمع السدن</h3><img class="plogo" src="images/logo-nhc.png" alt="شعار الشركة الوطنية للإسكان" loading="lazy"></div>
+   <img class="pimg" src="images/sudan-main.jpg" alt="فلل مجمع السدن أثناء التنفيذ" loading="lazy">
+   <div class="mini"><img src="images/sudan-2.jpg" alt="تشطيبات داخلية" loading="lazy"><img src="images/sudan-3.jpg" alt="أعمال داخلية قبل التشطيب" loading="lazy"><img src="images/sudan-4.jpg" alt="تركيب الأرضيات" loading="lazy"></div>
+   <p style="margin-top:16px;color:#ccc">أعمال مجمع السدن السكني في جدة لصالح الشركة الوطنية للإسكان، من الهيكل الخرساني حتى التشطيبات الداخلية.</p>
+   <dl><dt>المالك</dt><dd>الشركة الوطنية للإسكان</dd><dt>الموقع</dt><dd>جدة</dd><dt>النوع</dt><dd>مجمع فلل سكنية</dd><dt>القطاع</dt><dd>حكومي — إسكان</dd></dl></article>
+  <article><div class="phead"><h3>مشروع دورات مياه الدفاع الجوي</h3><img class="plogo" src="images/logo-airdefense.png" alt="شعار قوات الدفاع الجوي" loading="lazy"></div>
+   <div class="grid4" style="grid-template-columns:1fr 1fr;margin:18px 0 0"><img src="images/da-1.jpg" alt="قواطع دورات المياه" loading="lazy"><img src="images/da-2.jpg" alt="باب ومغسلة" loading="lazy"><img src="images/da-3.jpg" alt="مغسلة بمرآة مضيئة" loading="lazy"><img src="images/da-4.jpg" alt="مغاسل رخامية" loading="lazy"></div>
+   <p style="margin-top:16px;color:#ccc">تأهيل وتجديد دورات المياه لصالح قوات الدفاع الجوي الملكي السعودي في جدة، بتشطيبات متينة وسهلة الصيانة.</p>
+   <dl><dt>الجهة</dt><dd>قوات الدفاع الجوي</dd><dt>الموقع</dt><dd>جدة</dd><dt>نوع العمل</dt><dd>تأهيل وتجديد</dd><dt>القطاع</dt><dd>حكومي — عسكري</dd></dl></article>
+ </div>
+ <h3 style="margin-bottom:14px">المشاريع السكنية</h3>
+ <div class="shots">
+  <figure><img src="images/res-1.jpg" alt="فلل سكنية في حي الشراع" loading="lazy"><figcaption><b>فلل سكنية — حي الشراع</b>أبحر الشمالية، جدة · وحدتان · البناء 1,350 م²</figcaption></figure>
+  <figure><img src="images/res-2.jpg" alt="فلل سكنية في أبحر الشمالية" loading="lazy"><figcaption><b>فلل سكنية</b>أبحر الشمالية، جدة · وحدتان · البناء 1,400 م²</figcaption></figure>
+  <figure><img src="images/res-3.jpg" alt="فلل سكنية بواجهات بيضاء" loading="lazy"><figcaption><b>فلل سكنية</b>أبحر الشمالية، جدة · وحدتان · البناء 1,300 م²</figcaption></figure>
+  <figure><img src="images/res-4.jpg" alt="عمارة سكنية" loading="lazy"><figcaption><b>عمارة سكنية</b>أبحر الشمالية، جدة · 12 وحدة · البناء 2,800 م²</figcaption></figure>
+  <figure><img src="images/res-5.jpg" alt="فلل سكنية ثلاث وحدات" loading="lazy"><figcaption><b>فلل سكنية</b>أبحر الشمالية، جدة · 3 وحدات · البناء 1,500 م²</figcaption></figure>
+  <figure><img src="images/res-6.jpg" alt="فلل سكنية بواجهة حجرية" loading="lazy"><figcaption><b>فلل سكنية</b>أبحر الشمالية، جدة · وحدتان · البناء 800 م²</figcaption></figure>
+ </div>
+ <h3 style="margin-bottom:14px">من مواقع العمل</h3>
+ <div class="shots">
+  <figure><img src="images/site-1.jpg" alt="أعمال الهيكل والبلوك" loading="lazy"><figcaption><b>أعمال الهيكل والبلوك</b>مبانٍ سكنية قيد التنفيذ</figcaption></figure>
+  <figure><img src="images/site-2.jpg" alt="تسليح الخرسانة" loading="lazy"><figcaption><b>تسليح الخرسانة</b>تجهيز حديد التسليح قبل الصب</figcaption></figure>
+  <figure><img src="images/site-3.jpg" alt="أعمال الأساسات" loading="lazy"><figcaption><b>أعمال الأساسات</b>القواعد والمرتّعات الخرسانية</figcaption></figure>
+  <figure><img src="images/site-4.jpg" alt="خزان المياه الأرضي" loading="lazy"><figcaption><b>خزان المياه الأرضي</b>أعمال العزل والتسليح</figcaption></figure>
+  <figure><img src="images/site-5.jpg" alt="أعمال الحفر والردم" loading="lazy"><figcaption><b>أعمال الحفر والردم</b>تجهيز الموقع والأعمال الترابية</figcaption></figure>
+  <figure><img src="images/site-6.jpg" alt="دمك التربة" loading="lazy"><figcaption><b>دمك التربة</b>الدمك بالمعدات وفق المواصفات</figcaption></figure>
+ </div>
+ <h3 style="margin-bottom:14px">سجل المشاريع السكنية</h3>
+ <div class="tw"><table>
+  <thead><tr><th>المشروع</th><th>الموقع</th><th>نوع الأعمال</th><th>الوحدات</th><th>الأرض م²</th><th>البناء م²</th></tr></thead>
+  <tbody>
+   <tr><td>فلل سكنية — حي الشراع</td><td>أبحر الشمالية</td><td>تنفيذ فلل</td><td>2</td><td>900</td><td>1,350</td></tr>
+   <tr><td>فلل سكنية</td><td>أبحر الشمالية</td><td>تنفيذ فلل</td><td>2</td><td>900</td><td>1,400</td></tr>
+   <tr><td>فلل سكنية</td><td>أبحر الشمالية</td><td>تنفيذ فلل</td><td>2</td><td>700</td><td>1,300</td></tr>
+   <tr><td>عمارة سكنية</td><td>أبحر الشمالية</td><td>تنفيذ عمارة</td><td>12</td><td>660</td><td>2,800</td></tr>
+   <tr><td>فلل سكنية</td><td>أبحر الشمالية</td><td>تنفيذ فلل</td><td>3</td><td>800</td><td>1,500</td></tr>
+   <tr><td>فلل سكنية</td><td>أبحر الشمالية</td><td>تنفيذ فلل</td><td>2</td><td>400</td><td>800</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="3">إجمالي المشاريع السكنية</td><td>23</td><td>4,360</td><td>9,150</td></tr></tfoot>
+ </table></div>
+</div></section>
+
+<section class="alt" id="hse"><div class="wrap split"><div>
+ <h2>الجودة والصحة والسلامة والبيئة</h2>
+ <p class="lead">نعمل ضمن إطار مؤسسي تحكمه سياسات معتمدة، تضمن جودة الخدمات وسلامة بيئة العمل وحماية حقوق جميع الأطراف.</p>
+ <div class="stack">
+  <div><h3>الجودة</h3><p>خدمات بمعايير مهنية عالية، وتلبية متطلبات العملاء، وتحسين مستمر للأداء.</p></div>
+  <div><h3>الصحة والسلامة</h3><p>بيئة عمل آمنة وصحية، وأنظمة السلامة المعتمدة في المملكة، وحماية العاملين والمستفيدين.</p></div>
+  <div><h3>البيئة والاستدامة</h3><p>تقليل الأثر البيئي، ومواد وممارسات صديقة للبيئة، وخطط وقائية لإدارة المخاطر.</p></div>
+ </div></div>
+ <img src="images/hse.jpg" alt="ممر خدمات داخل مشروع قيد الإنشاء" loading="lazy">
+</div></section>
+
+<section><div class="wrap">
+ <h2>عملاؤنا وشركاؤنا</h2>
+ <p class="lead">نفخر بثقة عملائنا وشركائنا في القطاعين الحكومي والخاص.</p>
+ <div class="clients">
+  <img src="images/logo-nhc.png" alt="الشركة الوطنية للإسكان" loading="lazy"><img src="images/logo-airdefense.png" alt="قوات الدفاع الجوي" loading="lazy"><img src="images/logo-alfanar.png" alt="الفنار" loading="lazy"><img src="images/logo-radial.png" alt="راديال" loading="lazy"><img src="images/logo-qimam.png" alt="قمم" loading="lazy"><img src="images/logo-mayf.png" alt="مايف مونز" loading="lazy">
+ </div>
+</div></section>
+
+<section class="dark" id="contact"><div class="wrap contact">
+ <div>
+  <h2>لنبنِ معاً</h2>
+  <p class="lead" style="margin-bottom:0">يسعدنا التواصل معكم لمناقشة مشروعكم القادم.</p>
+ </div>
+ <dl>
+  <dt>العنوان</dt><dd>مركز الإنجاز التجاري (4)، الدور (3)، شارع عبدالرحمن الخزاعي، حي المروة، جدة — المملكة العربية السعودية</dd>
+  <dt>الهاتف</dt><dd><a class="ltr" href="tel:+966552894990">+966 55 289 4990</a><br><a class="ltr" href="tel:+966125815551">+966 12 581 5551</a></dd>
+  <dt>البريد</dt><dd><a href="mailto:info@im.com.sa">info@im.com.sa</a></dd>
+  <dt>الموقع</dt><dd><a href="https://www.im.com.sa">www.im.com.sa</a></dd>
+ </dl>
+</div></section>
+</main>
+
+<footer>© 2026 اتحاد مدارك للمقاولات · جميع الحقوق محفوظة</footer>
+</body>
+</html>
