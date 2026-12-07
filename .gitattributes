@@ -1,2 +1,139 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اتحاد مدارك للمقاولات | ITTIHAD MADARIK CONTRACTING</title>
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', Tahoma, Arial, sans-serif; background: #2B2B2B; color: #FFF; line-height: 1.7; }
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+    .navbar { background: #222; border-bottom: 1px solid rgba(255,255,255,0.12); position: sticky; top: 0; z-index: 1000; padding: 14px 0; }
+    .nav-container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFF; }
+    .brand-logo { width: 40px; height: 40px; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-ar { font-weight: 800; font-size: 1.05rem; }
+    .brand-en { font-size: 0.65rem; letter-spacing: 1px; color: #CCC; }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #E0E0E0; text-decoration: none; font-size: 0.95rem; font-weight: 600; }
+    .nav-links a:hover { color: #B8924A; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn { background: transparent; border: 1px solid rgba(255,255,255,0.25); color: #FFF; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+    .lang-btn:hover { border-color: #B8924A; color: #B8924A; }
+    .btn { display: inline-block; padding: 10px 22px; font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer; border: none; }
+    .btn-gold { background: #B8924A; color: #2B2B2B; }
+    .btn-gold:hover { background: #a17d3b; color: #FFF; }
+    .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #FFF; }
+    .btn-outline:hover { border-color: #B8924A; color: #B8924A; }
+    .hero { background: #2B2B2B; padding: 65px 0 50px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 45px; }
+    .location-tag { display: inline-flex; align-items: center; gap: 8px; color: #B8924A; font-weight: 700; margin-bottom: 12px; }
+    .gold-square { width: 8px; height: 8px; background: #B8924A; display: inline-block; }
+    .hero-content h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 14px; }
+    .hero-tagline { color: #B8924A; font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; }
+    .hero-desc { color: #D0D0D0; font-size: 1.02rem; margin-bottom: 28px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-visual { position: relative; padding: 16px; }
+    .hero-image-card { position: relative; border: 1px solid rgba(255,255,255,0.15); height: 350px; overflow: hidden; }
+    .corner-accent { position: absolute; width: 60px; height: 60px; background: #B8924A; z-index: 2; }
+    .corner-accent.top-left { top: 0; left: 0; }
+    .corner-accent.bottom-right { bottom: 0; right: 0; }
+    .vision-badge { position: absolute; bottom: 16px; right: 16px; background: #E8E2D6; color: #2B2B2B; font-weight: 800; font-size: 1.3rem; padding: 6px 18px; z-index: 3; }
+    .stats-bar { margin-top: 50px; background: #222; border: 1px solid rgba(255,255,255,0.12); display: grid; grid-template-columns: repeat(5, 1fr); padding: 24px 16px; text-align: center; gap: 12px; }
+    .stat-num { display: block; font-size: 1.9rem; font-weight: 800; color: #B8924A; }
+    .stat-label { font-size: 0.88rem; color: #CCC; }
+    .section { padding: 75px 0; }
+    .light-bg { background: #F9F8F6; color: #2B2B2B; }
+    .beige-bg { background: #E8E2D6; color: #2B2B2B; }
+    .dark-bg { background: #2B2B2B; color: #FFF; }
+    .section-header { margin-bottom: 40px; }
+    .section-num { display: inline-block; color: #B8924A; font-weight: 700; margin-bottom: 6px; }
+    .section-header h2 { font-size: 2.1rem; font-weight: 800; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 26px; margin-bottom: 35px; }
+    .ceo-card { background: #FFF; padding: 32px; border-right: 4px solid #B8924A; }
+    [dir="ltr"] .ceo-card { border-right: none; border-left: 4px solid #B8924A; }
+    .quote-icon { font-size: 2.8rem; color: #B8924A; line-height: 1; }
+    .ceo-card blockquote { font-size: 1.25rem; font-weight: 800; margin-bottom: 12px; }
+    .ceo-card p { color: #555; margin-bottom: 18px; }
+    .ceo-sign strong { display: block; }
+    .ceo-sign span { color: #B8924A; font-weight: 700; font-size: 0.9rem; }
+    .vision-mission-box { display: flex; flex-direction: column; gap: 18px; }
+    .vm-card { padding: 26px; }
+    .vm-card.dark { background: #2B2B2B; color: #FFF; }
+    .vm-card.beige { background: #E8E2D6; color: #2B2B2B; }
+    .vm-card h3 { color: #B8924A; margin-bottom: 8px; }
+    .values-grid, .sectors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .value-item { background: #FFF; padding: 22px; border-top: 3px solid #B8924A; }
+    .val-num { color: #B8924A; font-weight: 800; }
+    .services-grid, .projects-grid, .partners-grid, .certs-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 30px; }
+    .service-card { background: #222; border: 1px solid rgba(255,255,255,0.12); padding: 28px; }
+    .srv-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .srv-badge { background: #B8924A; color: #2B2B2B; font-weight: 800; padding: 4px 10px; }
+    .srv-desc { color: #CCC; font-size: 0.92rem; margin-bottom: 16px; }
+    .srv-list { list-style: none; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; }
+    .srv-list li { margin-bottom: 8px; font-size: 0.9rem; color: #E0E0E0; }
+    .sector-card { background: #FFF; padding: 22px; border-bottom: 3px solid #2B2B2B; }
+    .filter-tabs { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+    .filter-btn { padding: 8px 18px; border: 1px solid #2B2B2B; background: transparent; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .filter-btn.active { background: #2B2B2B; color: #FFF; }
+    .project-card { background: #FFF; padding: 26px; border-top: 4px solid #B8924A; }
+    .proj-tag { display: inline-block; background: #E8E2D6; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; margin-bottom: 10px; }
+    .proj-client { color: #B8924A; font-weight: 700; font-size: 0.9rem; margin: 6px 0 10px; }
+    .table-wrapper { background: #FFF; padding: 24px; overflow-x: auto; }
+    .records-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.9rem; }
+    [dir="ltr"] .records-table { text-align: left; }
+    .records-table th { background: #2B2B2B; color: #FFF; padding: 12px; }
+    .records-table td { padding: 10px 12px; border-bottom: 1px solid #E5E5E5; }
+    .records-table tfoot td { background: #E8E2D6; font-weight: 800; }
+    .partner-box { background: #FFF; color: #2B2B2B; font-weight: 800; padding: 26px; text-align: center; border-bottom: 4px solid #B8924A; }
+    .cert-badge { background: #222; border: 1px solid #B8924A; padding: 16px; text-align: center; font-weight: 700; color: #E8E2D6; }
+    .contact-section { background: #222; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .contact-details { list-style: none; margin-top: 20px; }
+    .contact-details li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .contact-details strong { color: #B8924A; display: block; }
+    .contact-details a { color: #FFF; text-decoration: none; }
+    .contact-form { background: #2B2B2B; padding: 28px; border: 1px solid rgba(255,255,255,0.12); }
+    .contact-form h3 { color: #B8924A; margin-bottom: 16px; }
+    .form-group, .form-row { margin-bottom: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    input, select, textarea { width: 100%; padding: 11px; background: #222; border: 1px solid rgba(255,255,255,0.18); color: #FFF; font-family: inherit; }
+    .full-width { width: 100%; }
+    .form-feedback { margin-top: 12px; color: #B8924A; font-weight: 700; }
+    .footer { background: #1A1A1A; padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.1); color: #AAA; font-size: 0.9rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; }
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .contact-grid, .services-grid, .projects-grid, .partners-grid, .certs-bar { grid-template-columns: 1fr; }
+      .values-grid, .sectors-grid, .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none">
+          <path d="M14 14H46V26H34V22H22V42H34V38H46V50H14V14Z" fill="#FFF"/>
+          <path d="M34 22H50V50H18V42H42V22H34Z" fill="#B8924A"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-ar">اتحاد مدارك للمقاولات</span>
+          <span class="brand-en">ITTIHAD MADARIK CONTRACTING</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#about" data-ar="من نحن" data-en="About">من نحن</a>
+        <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+        <a href="#sectors" data-ar="قطاعاتنا" data-en="Sectors">قطاعاتنا</a>
+        <a href="#projects" data-ar="مشاريعنا" data-en="Projects">مشاريعنا</a>
+        <a href="#clients" data-ar="عملاؤنا" data-en="Clients">عملاؤنا</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn">EN</button>
+        <a href="#contact" class="btn btn-gold" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+      </div>
